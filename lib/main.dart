@@ -1,322 +1,389 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const FlutterThemesApp());
+  runApp(const CardsAndAvatarsApp());
 }
 
-class FlutterThemesApp extends StatefulWidget {
-  const FlutterThemesApp({super.key});
-
-  @override
-  State<FlutterThemesApp> createState() => _FlutterThemesAppState();
-}
-
-class _FlutterThemesAppState extends State<FlutterThemesApp> {
-  // Tracks whether the Dark Theme is currently active.
-  bool isDarkMode = false;
-
-  // Light Theme configuration using Material 3 standards.
-  final ThemeData lightTheme = ThemeData(
-    useMaterial3: true,
-    brightness: Brightness.light,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: Colors.indigo,
-      brightness: Brightness.light,
-    ),
-    scaffoldBackgroundColor: const Color(0xFFF5F7FB),
-    appBarTheme: const AppBarTheme(
-      centerTitle: true,
-      backgroundColor: Colors.indigo,
-      foregroundColor: Colors.white,
-      elevation: 4,
-      titleTextStyle: TextStyle(
-        fontSize: 22,
-        fontWeight: FontWeight.bold,
-        color: Colors.white,
-        letterSpacing: 0.5,
-      ),
-    ),
-    cardTheme: CardThemeData(
-      color: Colors.white,
-      elevation: 4,
-      shadowColor: Colors.indigo.withAlpha(50),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
-      margin: const EdgeInsets.symmetric(vertical: 12),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.indigo,
-        foregroundColor: Colors.white,
-        elevation: 3,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-        textStyle: const TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: Colors.indigo,
-        side: const BorderSide(color: Colors.indigo, width: 1.5),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-        textStyle: const TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    ),
-    textTheme: const TextTheme(
-      headlineMedium: TextStyle(
-        fontSize: 26,
-        fontWeight: FontWeight.bold,
-        fontStyle: FontStyle.normal,
-        color: Color(0xFF1A237E),
-      ),
-      titleMedium: TextStyle(
-        fontSize: 18,
-        fontWeight: FontWeight.w600,
-        fontStyle: FontStyle.italic,
-        color: Color(0xFF3949AB),
-      ),
-      bodyLarge: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-        fontStyle: FontStyle.normal,
-        color: Color(0xFF263238),
-        height: 1.5,
-      ),
-    ),
-  );
-
-  // Dark Theme configuration using Material 3 standards.
-  final ThemeData darkTheme = ThemeData(
-    useMaterial3: true,
-    brightness: Brightness.dark,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: Colors.teal,
-      brightness: Brightness.dark,
-    ),
-    scaffoldBackgroundColor: const Color(0xFF121212),
-    appBarTheme: const AppBarTheme(
-      centerTitle: true,
-      backgroundColor: Color(0xFF1F2937),
-      foregroundColor: Colors.tealAccent,
-      elevation: 6,
-      titleTextStyle: TextStyle(
-        fontSize: 22,
-        fontWeight: FontWeight.bold,
-        color: Colors.tealAccent,
-        letterSpacing: 0.5,
-      ),
-    ),
-    cardTheme: CardThemeData(
-      color: const Color(0xFF1E242B),
-      elevation: 6,
-      shadowColor: Colors.black87,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: Colors.teal, width: 1),
-      ),
-      margin: const EdgeInsets.symmetric(vertical: 12),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.tealAccent,
-        foregroundColor: Colors.black,
-        elevation: 4,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-        textStyle: const TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: Colors.tealAccent,
-        side: const BorderSide(color: Colors.tealAccent, width: 1.5),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-        textStyle: const TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    ),
-    textTheme: const TextTheme(
-      headlineMedium: TextStyle(
-        fontSize: 26,
-        fontWeight: FontWeight.bold,
-        fontStyle: FontStyle.normal,
-        color: Colors.tealAccent,
-      ),
-      titleMedium: TextStyle(
-        fontSize: 18,
-        fontWeight: FontWeight.w600,
-        fontStyle: FontStyle.italic,
-        color: Color(0xFF80CBC4),
-      ),
-      bodyLarge: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-        fontStyle: FontStyle.normal,
-        color: Color(0xFFE0E0E0),
-        height: 1.5,
-      ),
-    ),
-  );
-
-  void _toggleTheme() {
-    setState(() {
-      isDarkMode = !isDarkMode;
-    });
-  }
+class CardsAndAvatarsApp extends StatelessWidget {
+  const CardsAndAvatarsApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Themes',
-      // Switch between Dark Theme and Light Theme using a ternary operator.
-      theme: isDarkMode ? darkTheme : lightTheme,
-      home: ThemesHomePage(
-        isDarkMode: isDarkMode,
-        onToggleTheme: _toggleTheme,
+      title: 'Cards & Circular Avatars',
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
       ),
+      home: const HomeScreen(),
     );
   }
 }
 
-class ThemesHomePage extends StatelessWidget {
-  const ThemesHomePage({
-    super.key,
-    required this.isDarkMode,
-    required this.onToggleTheme,
-  });
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
 
-  final bool isDarkMode;
-  final VoidCallback onToggleTheme;
+  static const String _localAvatarPath = 'assets/images/logo.png';
+  static const String _networkAvatarUrl =
+      'https://picsum.photos/id/1005/300/300';
 
-  void _showFeedback(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        duration: const Duration(seconds: 2),
-      ),
+  Widget _buildIconItem({
+    required IconData icon,
+    required String label,
+    required Color iconColor,
+    required Color textColor,
+    double iconSize = 28,
+  }) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, color: iconColor, size: iconSize),
+        const SizedBox(height: 6),
+        Text(
+          label,
+          style: TextStyle(
+            color: textColor,
+            fontSize: 13,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    // Access the active theme's textTheme so all typography adapts automatically.
-    final TextTheme textTheme = Theme.of(context).textTheme;
-
     return Scaffold(
+      backgroundColor: const Color(0xFFF4F6FA),
+      // Task 3: CircleAvatar in the AppBar using the same local asset image as Task 2.
       appBar: AppBar(
+        backgroundColor: Colors.indigo,
+        foregroundColor: Colors.white,
         centerTitle: true,
-        title: const Text('Flutter Themes'),
-        actions: [
-          IconButton(
-            tooltip: isDarkMode ? 'Switch to Light Theme' : 'Switch to Dark Theme',
-            icon: Icon(
-              isDarkMode ? Icons.toggle_on : Icons.toggle_off,
-              size: 32,
-            ),
-            onPressed: onToggleTheme,
+        title: const Text(
+          'Cards & Avatars',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        leading: const Padding(
+          padding: EdgeInsets.all(8.0),
+          child: CircleAvatar(
+            backgroundColor: Colors.white,
+            backgroundImage: AssetImage(_localAvatarPath),
           ),
-        ],
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Task 2: Styled headings and paragraphs pulling directly from Theme.of(context).textTheme.
-            Text(
-              isDarkMode ? 'Dark Theme Active' : 'Light Theme Active',
-              style: textTheme.headlineMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Consistent typography powered by ThemeData.textTheme',
-              style: textTheme.titleMedium,
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Flutter themes allow you to share colors, typography, and component '
-              'styles across your entire application. By defining custom text styles '
-              'inside ThemeData, every paragraph automatically updates its color, '
-              'weight, and readability when switching between Light and Dark modes.',
-              style: textTheme.bodyLarge,
+            // Task 2: Circular Avatars (Asset Image & Network Image)
+            const Text(
+              'Circular Avatars',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF1A237E),
+              ),
             ),
             const SizedBox(height: 12),
-            Text(
-              'Tap the toggle icon in the top-right corner of the AppBar to see how '
-              'the AppBar, paragraphs, cards, and buttons seamlessly transition '
-              'between the Light and Dark theme configurations.',
-              style: textTheme.bodyLarge,
-            ),
-            const SizedBox(height: 20),
-
-            // Task 3: Themed Card containing styled text and themed buttons.
             Card(
+              color: Colors.white,
+              elevation: 3,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
               child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                padding: const EdgeInsets.symmetric(
+                  vertical: 20,
+                  horizontal: 16,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    Text(
-                      'Themed Card Component',
-                      style: textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      'This card inherits its background color, elevation, border '
-                      'shape, and shadow from cardTheme in the active ThemeData. '
-                      'The buttons below also adapt using elevatedButtonTheme and '
-                      'outlinedButtonTheme.',
-                      style: textTheme.bodyLarge,
-                    ),
-                    const SizedBox(height: 20),
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
+                    // Local Asset CircleAvatar
+                    Column(
                       children: [
-                        ElevatedButton(
-                          onPressed: () {
-                            _showFeedback(
-                              context,
-                              'ElevatedButton pressed in ${isDarkMode ? "Dark" : "Light"} Mode',
-                            );
-                          },
-                          child: const Text('Primary Action'),
+                        Container(
+                          padding: const EdgeInsets.all(3),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.indigo, width: 2.5),
+                          ),
+                          child: const CircleAvatar(
+                            radius: 46,
+                            backgroundColor: Color(0xFFE8EAF6),
+                            backgroundImage: AssetImage(_localAvatarPath),
+                          ),
                         ),
-                        OutlinedButton(
-                          onPressed: () {
-                            _showFeedback(
-                              context,
-                              'OutlinedButton pressed in ${isDarkMode ? "Dark" : "Light"} Mode',
-                            );
-                          },
-                          child: const Text('Secondary Action'),
+                        const SizedBox(height: 10),
+                        const Text(
+                          'Asset Image',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15,
+                          ),
+                        ),
+                      ],
+                    ),
+                    // Network Image CircleAvatar
+                    Column(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(3),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.teal, width: 2.5),
+                          ),
+                          child: CircleAvatar(
+                            radius: 46,
+                            backgroundColor: const Color(0xFFE0F2F1),
+                            backgroundImage: const NetworkImage(
+                              _networkAvatarUrl,
+                            ),
+                            onBackgroundImageError: (_, _) {},
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        const Text(
+                          'Network Image',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15,
+                          ),
                         ),
                       ],
                     ),
                   ],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 28),
+
+            // Task 1: Cards of Different Sizes, Color Schemes, and Multiple Icons
+            const Text(
+              'Sized & Styled Cards with Icons',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF1A237E),
+              ),
+            ),
+            const SizedBox(height: 14),
+
+            // Card 1: Compact Card — Warm Amber/Orange Color Scheme
+            Align(
+              alignment: Alignment.centerLeft,
+              child: SizedBox(
+                width: 280,
+                height: 135,
+                child: Card(
+                  color: const Color(0xFFFFF3E0),
+                  elevation: 3,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    side: const BorderSide(color: Colors.deepOrange, width: 1.2),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Compact Quick Actions',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFFBF360C),
+                          ),
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            _buildIconItem(
+                              icon: Icons.flash_on,
+                              label: 'Fast',
+                              iconColor: Colors.deepOrange,
+                              textColor: const Color(0xFF5D4037),
+                              iconSize: 26,
+                            ),
+                            _buildIconItem(
+                              icon: Icons.favorite,
+                              label: 'Like',
+                              iconColor: Colors.redAccent,
+                              textColor: const Color(0xFF5D4037),
+                              iconSize: 26,
+                            ),
+                            _buildIconItem(
+                              icon: Icons.star,
+                              label: 'Top',
+                              iconColor: Colors.amber.shade800,
+                              textColor: const Color(0xFF5D4037),
+                              iconSize: 26,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Card 2: Medium Card — Deep Teal Color Scheme
+            Align(
+              alignment: Alignment.center,
+              child: SizedBox(
+                width: 360,
+                height: 175,
+                child: Card(
+                  color: const Color(0xFF004D40),
+                  elevation: 7,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Medium Media Controls',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            _buildIconItem(
+                              icon: Icons.music_note,
+                              label: 'Audio',
+                              iconColor: Colors.tealAccent,
+                              textColor: Colors.white70,
+                              iconSize: 32,
+                            ),
+                            _buildIconItem(
+                              icon: Icons.videocam,
+                              label: 'Video',
+                              iconColor: Colors.cyanAccent,
+                              textColor: Colors.white70,
+                              iconSize: 32,
+                            ),
+                            _buildIconItem(
+                              icon: Icons.photo_camera,
+                              label: 'Camera',
+                              iconColor: Colors.lightGreenAccent,
+                              textColor: Colors.white70,
+                              iconSize: 32,
+                            ),
+                            _buildIconItem(
+                              icon: Icons.mic,
+                              label: 'Mic',
+                              iconColor: Colors.amberAccent,
+                              textColor: Colors.white70,
+                              iconSize: 32,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Card 3: Large Full-Width Card — Indigo Color Scheme
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 230),
+              child: Card(
+                color: const Color(0xFF1A237E),
+                elevation: 10,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Large Dashboard Overview',
+                            style: TextStyle(
+                              fontSize: 21,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                          SizedBox(height: 4),
+                          Text(
+                            'Full-width elevated card showcasing multiple distinct icons',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: Colors.white70,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      Wrap(
+                        spacing: 24,
+                        runSpacing: 16,
+                        alignment: WrapAlignment.spaceEvenly,
+                        children: [
+                          _buildIconItem(
+                            icon: Icons.cloud_done,
+                            label: 'Cloud',
+                            iconColor: Colors.lightBlueAccent,
+                            textColor: Colors.white,
+                            iconSize: 36,
+                          ),
+                          _buildIconItem(
+                            icon: Icons.security,
+                            label: 'Security',
+                            iconColor: Colors.greenAccent,
+                            textColor: Colors.white,
+                            iconSize: 36,
+                          ),
+                          _buildIconItem(
+                            icon: Icons.analytics,
+                            label: 'Analytics',
+                            iconColor: Colors.orangeAccent,
+                            textColor: Colors.white,
+                            iconSize: 36,
+                          ),
+                          _buildIconItem(
+                            icon: Icons.notifications_active,
+                            label: 'Alerts',
+                            iconColor: Colors.pinkAccent,
+                            textColor: Colors.white,
+                            iconSize: 36,
+                          ),
+                          _buildIconItem(
+                            icon: Icons.settings,
+                            label: 'Settings',
+                            iconColor: Colors.purpleAccent,
+                            textColor: Colors.white,
+                            iconSize: 36,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
