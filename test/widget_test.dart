@@ -2,19 +2,36 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_project/main.dart';
+import 'package:flutter_project/screens/decoration_box_screen.dart';
 
 void main() {
-  testWidgets('CardsAndAvatarsApp renders avatars, AppBar avatar, and cards', (
+  testWidgets('Navigates from FirstScreen to SecondScreen and back', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const CardsAndAvatarsApp());
+    await tester.pumpWidget(const Week7LabApp());
 
-    expect(find.text('Cards & Avatars'), findsOneWidget);
-    expect(find.byType(CircleAvatar), findsNWidgets(3));
-    expect(find.text('Asset Image'), findsOneWidget);
-    expect(find.text('Network Image'), findsOneWidget);
-    expect(find.text('Compact Quick Actions'), findsOneWidget);
-    expect(find.text('Medium Media Controls'), findsOneWidget);
-    expect(find.text('Large Dashboard Overview'), findsOneWidget);
+    expect(find.text('First Screen'), findsOneWidget);
+    expect(find.text('Next Screen'), findsOneWidget);
+
+    await tester.tap(find.text('Next Screen'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Second Screen'), findsOneWidget);
+    expect(find.byType(FlutterLogo), findsOneWidget);
+    expect(find.text('Prev'), findsOneWidget);
+
+    await tester.tap(find.text('Prev'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('First Screen'), findsOneWidget);
+  });
+
+  testWidgets('DecorationBoxScreen renders title and decorated container', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: DecorationBoxScreen()));
+
+    expect(find.text('Decoration Box Example'), findsOneWidget);
+    expect(find.byType(Container), findsOneWidget);
   });
 }
